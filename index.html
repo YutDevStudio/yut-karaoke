@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yut Karaoke v5 - Single Song Karaoke</title>
+<title>Yut Karaoke v8 - Premium Color Edition</title>
 <style>
 :root{--bg:#070d20;--panel:#101d3b;--panel2:#14264b;--line:#294b83;--blue:#087cff;--cyan:#39d7ff;--text:#f5f8ff;--muted:#a8bddf;--gold:#ffd54a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172e61 0,#080f25 55%,#050916 100%);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif}
@@ -16,9 +16,39 @@ h2{margin:0 0 13px;font-size:19px;display:flex;align-items:center;gap:9px}h2 .ic
 .searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0;background:#f5f8ff;color:#14213a;border:1px solid #8bb9ff;padding:13px 15px;font-size:17px}.searchrow button{font-size:17px;padding:12px 20px}
 .hint,.status{font-size:12px;color:var(--muted);margin:8px 0}.songs{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:430px;overflow:auto}
 .song{display:flex;align-items:center;gap:10px;padding:8px;background:#0d1b38;border:1px solid #233d69;border-radius:10px}.song:hover{background:#143365}.song img{width:82px;height:48px;object-fit:cover;border-radius:6px;background:#18284a}.info{flex:1;min-width:0}.info strong{display:block;overflow-wrap:anywhere;font-size:14px}.info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.song button{padding:7px 10px;font-size:13px;white-space:nowrap}
-.player{width:100%;aspect-ratio:16/9;border:1px solid #3b6eb0;border-radius:12px;background:#02050b}.now{font-size:14px;color:#c9ddff;margin:8px 0 12px;min-height:20px}.transport{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.transport button{min-width:76px}.transport .play{font-size:20px;min-width:100px;padding:13px 20px;background:linear-gradient(#18b8ff,#0564cf);border-color:#63e4ff}
+.playerwrap{position:relative;width:100%;aspect-ratio:16/9;background:#02050b;border:1px solid #3b6eb0;border-radius:12px;overflow:hidden}.player{width:100%;height:100%;border:0;background:#02050b}.floattools{position:absolute;z-index:5;top:10px;right:10px;width:min(340px,75%);background:#07152eeF;border:1px solid #50baff;border-radius:12px;padding:8px;box-shadow:0 4px 18px #0009}.floatrow{display:flex;gap:5px}.floatrow input{min-width:0;flex:1;width:100%;padding:8px;background:#f5f8ff;color:#14213a;border:1px solid #8bb9ff}.floatrow button{padding:7px 9px;font-size:12px}.minisongs{max-height:130px;overflow:auto;margin-top:5px}.minisong{display:flex;gap:5px;align-items:center;padding:5px 3px;font-size:11px;border-top:1px solid #294b83}.minisong span{flex:1;min-width:0;overflow-wrap:anywhere}.minisong button{padding:4px 7px;font-size:11px}.toastqueue{position:absolute;z-index:4;left:10px;bottom:10px;max-width:70%;background:#07152eeF;border:1px solid #50baff;border-radius:10px;padding:8px 12px;font-size:12px;display:none}.tooltoggle{position:absolute;z-index:6;top:10px;left:10px;padding:7px 10px;font-size:12px}.now{font-size:14px;color:#c9ddff;margin:8px 0 12px;min-height:20px}.transport{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.transport button{min-width:76px}.transport .play{font-size:20px;min-width:100px;padding:13px 20px;background:linear-gradient(#18b8ff,#0564cf);border-color:#63e4ff}
 .queuehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.queuehead h2{margin:0}.queueactions{display:flex;gap:6px}.queueactions button{font-size:12px;padding:8px}.queue{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:300px;overflow:auto}.qitem{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#0b1832;border:1px solid #233c67;border-radius:9px}.qitem.active{background:linear-gradient(90deg,#075bb8,#15345d);border-color:#50baff}.qnum{color:#66dfff;font-weight:800;width:22px}.qtitle{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.qitem button{padding:5px 8px;font-size:12px}.foot{max-width:1500px;margin:0 auto 18px;padding:10px 18px;color:#b7c9e9;font-size:12px}.foot span{color:#5cff9b}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:10px}header{padding:14px}.songs{max-height:340px}.panel{padding:12px}}
+
+/* Yut Karaoke v8 — colorful premium interface */
+:root{--bg:#090914;--panel:#17152b;--panel2:#211a3b;--line:#57416f;--blue:#7c4dff;--cyan:#4de3ff;--text:#fff8ff;--muted:#c4b8d9;--gold:#ffd166}
+body{background:radial-gradient(ellipse at 12% 0%,#49216c 0%,transparent 36%),radial-gradient(ellipse at 88% 8%,#123e63 0%,transparent 32%),linear-gradient(145deg,#090914,#101426 48%,#1a1026);background-attachment:fixed}
+header{border-bottom:1px solid #8053a8;background:linear-gradient(100deg,#25113be8,#142b49e8,#35182fe8);box-shadow:0 8px 30px #0008;backdrop-filter:blur(14px)}
+h1{background:linear-gradient(90deg,#ffdc72 0%,#ff8bc7 35%,#9ceaff 68%,#b5a0ff 100%);background-clip:text;text-shadow:0 0 24px #d94eff44}
+.mic{filter:drop-shadow(0 0 8px #ff7bc8) drop-shadow(0 0 18px #7a4dff)}
+main{gap:18px}
+.panel{background:linear-gradient(145deg,#211b39ed,#13182cf2 52%,#25152fee);border:1px solid #604a7e;border-radius:20px;box-shadow:0 14px 36px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(12px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#ff8bc7,#63e6ff,#b39bff,transparent);opacity:.8}
+h2{color:#f9eaff;text-shadow:0 0 12px #c06aff22}
+button{background:linear-gradient(135deg,#9b4dff,#6147ef 55%,#3977ff);border-color:#b9a0ff;box-shadow:0 4px 14px #693dff55,inset 0 1px #ffffff44;transition:transform .14s,filter .14s,box-shadow .14s}
+button:hover{filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 7px 18px #693dff77}
+button.secondary{background:linear-gradient(135deg,#344d78,#44305e 60%,#2b4168);border-color:#7c83b5;box-shadow:0 4px 12px #142b5855}
+button.red{background:linear-gradient(135deg,#ff6b8b,#d72f69 60%,#9d235d);border-color:#ff9eb4;box-shadow:0 4px 14px #db286755}
+button.gold{background:linear-gradient(135deg,#ffe38a,#ffb84c 55%,#ff8a4c);color:#35213c;border-color:#fff0ae;box-shadow:0 4px 14px #ffb33d44}
+.searchrow input,.floatrow input{background:linear-gradient(180deg,#fffaff,#e9e5f7);color:#251a3c;border:1px solid #d7baff;box-shadow:inset 0 2px 4px #4d2b7b18}
+.song{background:linear-gradient(110deg,#201b39,#17223a 55%,#2a1b3a);border-color:#4b4775;box-shadow:0 4px 12px #0003}
+.song:hover{background:linear-gradient(110deg,#38234d,#1b3654,#3c2045);border-color:#b17aff}
+.song img{border:1px solid #78649a;box-shadow:0 2px 9px #0005}
+.playerwrap{border:1px solid #9d74c8;border-radius:16px;box-shadow:0 0 0 1px #52dfff22,0 10px 30px #0008,0 0 22px #a44dff22}
+.floattools,.toastqueue{background:linear-gradient(135deg,#24173beF,#102b43f2 55%,#351b39f2);border:1px solid #9b7be2;box-shadow:0 8px 24px #0009,0 0 18px #9b4dff33;backdrop-filter:blur(14px)}
+.tooltoggle{background:linear-gradient(135deg,#ff8bc7,#a66bff 55%,#52dfff);color:#20142e;border-color:#fff6;box-shadow:0 0 18px #b15cff66}
+.transport .play{background:linear-gradient(135deg,#56e8ff,#398cff 45%,#9658ff);border-color:#a6f5ff;box-shadow:0 0 22px #46baff55,inset 0 1px #ffffff66}
+.qitem{background:linear-gradient(100deg,#1b1a34,#18243b 60%,#291a37);border-color:#48466c}
+.qitem.active{background:linear-gradient(100deg,#733dca,#315fa8 55%,#a23c8c);border-color:#e3aaff;box-shadow:0 0 18px #8c52ff44}
+.qnum{color:#80f0ff;text-shadow:0 0 8px #46cfff55}
+.status{color:#d2c6ed}.foot{color:#c6b8df}.foot span{color:#7dffc4}
+@media(max-width:900px){.panel{border-radius:16px}}
+
 </style>
 </head>
 <body>
@@ -37,7 +67,7 @@ h2{margin:0 0 13px;font-size:19px;display:flex;align-items:center;gap:9px}h2 .ic
 <section class="panel">
  <h2><span class="ico">▶️</span> เครื่องเล่น YouTube</h2>
  <div id="nowPlaying" class="now">เลือกเพลงจากคิวเพื่อเริ่มเล่น</div>
- <iframe id="player" class="player" src="https://www.youtube-nocookie.com/embed/?enablejsapi=1" title="Yut Karaoke Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <div class="playerwrap"><div id="player"></div><button class="tooltoggle" id="toggleTools">🔎 ค้นเพลง / คิว</button><div class="floattools" id="floatTools"><div class="floatrow"><input id="floatQuery" placeholder="พิมพ์ชื่อเพลง"><button id="floatSearch">ค้นหา</button><button class="secondary" id="hideTools">ซ่อน</button></div><div class="minisongs" id="miniResults"></div></div><div class="toastqueue" id="queueToast"></div></div>
  <div class="transport"><button class="secondary" id="prevBtn">⏮ ก่อนหน้า</button><button class="play" id="playBtn">▶ เล่น</button><button class="secondary" id="nextBtn">⏭ ถัดไป</button><button class="red" id="stopBtn">■ หยุด</button></div>
  <div style="height:18px"></div>
  <div class="queuehead"><h2><span class="ico">📃</span> คิวเพลง <span id="count" style="color:var(--gold)">(0)</span></h2><div class="queueactions"><button class="red" id="clearBtn">🗑 ล้างคิว</button><button class="secondary" id="saveQueueBtn">💾 บันทึกคิว</button><button class="secondary" id="loadQueueBtn">📂 โหลดคิว</button></div></div>
@@ -46,7 +76,7 @@ h2{margin:0 0 13px;font-size:19px;display:flex;align-items:center;gap:9px}h2 .ic
 </main>
 <div class="foot"><span>●</span> Yut Karaoke พร้อมใช้งาน | เล่นเพลงผ่าน YouTube • คิวเพลงบันทึกในเบราว์เซอร์นี้</div>
 <script>
-const $=id=>document.getElementById(id);let queue=[],current=-1,favorites=JSON.parse(localStorage.getItem('ykFavs')||'[]');
+const $=id=>document.getElementById(id);let queue=[],current=-1,favorites=JSON.parse(localStorage.getItem('ykFavs')||'[]'),ytPlayer=null,ytReady=false,toastTimer=null;
 const savedKey=localStorage.getItem('ykApiKey')||'';
 function keyPrompt(){let k=prompt('วาง YouTube Data API Key ของคุณ');if(k&&k.trim()){localStorage.setItem('ykApiKey',k.trim());$('status').textContent='บันทึก API Key แล้วในเบราว์เซอร์นี้';}}
 $('settingsBtn').onclick=keyPrompt;
@@ -99,13 +129,19 @@ async function searchSongs(){
   const direct=document.createElement('button');direct.className='secondary';direct.textContent='🔎 เปิดค้นหาใน YouTube โดยตรง';direct.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' karaoke คาราโอเกะ'),'_blank');$('results').appendChild(direct);
  }
 }
-function add(s){if(!queue.some(x=>x.id===s.id)){queue.push(s);renderQueue();}else $('status').textContent='เพลงนี้อยู่ในคิวแล้ว'}
+function add(s){if(!queue.some(x=>x.id===s.id)){queue.push(s);renderQueue();showToast('เพิ่มเพลงเข้าคิวแล้ว')}else $('status').textContent='เพลงนี้อยู่ในคิวแล้ว'}
 function renderQueue(){$('queue').innerHTML='';$('count').textContent='('+queue.length+' เพลง)';queue.forEach((s,i)=>{let el=document.createElement('div');el.className='qitem'+(i===current?' active':'');el.innerHTML=`<span class="qnum">${i+1}</span><span class="qtitle"></span><button class="secondary">▶</button><button class="secondary">↑</button><button class="secondary">↓</button><button class="red">×</button>`;el.querySelector('.qtitle').textContent=s.title;let b=el.querySelectorAll('button');b[0].onclick=()=>playAt(i);b[1].onclick=()=>move(i,-1);b[2].onclick=()=>move(i,1);b[3].onclick=()=>{queue.splice(i,1);if(current===i)current=-1;else if(current>i)current--;renderQueue()};$('queue').appendChild(el);});}
-function playAt(i){if(i<0||i>=queue.length)return;current=i;$('nowPlaying').textContent='กำลังเล่น: '+queue[i].title;$('player').src='https://www.youtube.com/embed/'+queue[i].id+'?autoplay=1&rel=0&origin='+encodeURIComponent(location.origin);renderQueue()}
+function playAt(i){if(i<0||i>=queue.length)return;current=i;$('nowPlaying').textContent='กำลังเล่น: '+queue[i].title;if(ytReady&&ytPlayer){ytPlayer.loadVideoById(queue[i].id)}else{$('nowPlaying').textContent='กำลังเตรียมเครื่องเล่น… '+queue[i].title}renderQueue()}
+function showToast(msg){$('queueToast').textContent=msg+'\nคิว '+queue.length+' เพลง';$('queueToast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('queueToast').style.display='none',3500)}
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('player',{width:'100%',height:'100%',videoId:'',playerVars:{autoplay:0,rel:0,playsinline:1},events:{onReady:()=>{ytReady=true;if(current>=0&&queue[current])ytPlayer.loadVideoById(queue[current].id);},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){if(current+1<queue.length){playAt(current+1);}else{$('nowPlaying').textContent='เพลงจบแล้ว • คิวหมด';current=-1;renderQueue();}}},onError:e=>{$('nowPlaying').textContent='YouTube เล่นคลิปนี้ไม่ได้ (รหัส '+e.data+') ลองเลือกเพลงอื่น';}}});}
+function miniSearch(){let q=$('floatQuery').value.trim(),key=localStorage.getItem('ykApiKey')||'';if(!q){$('miniResults').textContent='กรุณาพิมพ์ชื่อเพลง';return}if(!key){keyPrompt();key=localStorage.getItem('ykApiKey')||''}if(!key)return;$('miniResults').textContent='กำลังค้นหา...';fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&regionCode=TH&q='+encodeURIComponent(q+' karaoke')+'&key='+encodeURIComponent(key)).then(r=>r.json()).then(data=>{let items=data.items||[];$('miniResults').innerHTML='';items.forEach(x=>{let sn=x.snippet,song={id:x.id.videoId,title:sn.title,channel:sn.channelTitle,thumb:sn.thumbnails?.medium?.url||''},row=document.createElement('div');row.className='minisong';let title=document.createElement('span');title.textContent=sn.title;let b=document.createElement('button');b.textContent='＋ คิว';b.onclick=()=>{add(song);showToast('เพิ่มเพลง: '+song.title)};row.append(title,b);$('miniResults').appendChild(row)});if(!items.length)$('miniResults').textContent='ไม่พบเพลง'}).catch(e=>$('miniResults').textContent='ค้นหาไม่สำเร็จ: '+e.message)}
+$('floatSearch').onclick=miniSearch;$('floatQuery').addEventListener('keydown',e=>{if(e.key==='Enter')miniSearch()});$('toggleTools').onclick=()=>{$('floatTools').style.display='block';$('toggleTools').style.display='none'};$('hideTools').onclick=()=>{$('floatTools').style.display='none';$('toggleTools').style.display='block'};
 function move(i,d){let j=i+d;if(j<0||j>=queue.length)return;[queue[i],queue[j]]=[queue[j],queue[i]];if(current===i)current=j;else if(current===j)current=i;renderQueue()}
-$('playBtn').onclick=()=>playAt(current<0?0:current);$('nextBtn').onclick=()=>playAt(current+1);$('prevBtn').onclick=()=>playAt(current-1);$('stopBtn').onclick=()=>{$('player').src='https://www.youtube-nocookie.com/embed/?enablejsapi=1';$('nowPlaying').textContent='หยุดเล่นแล้ว'};
+$('playBtn').onclick=()=>playAt(current<0?0:current);$('nextBtn').onclick=()=>playAt(current+1);$('prevBtn').onclick=()=>playAt(current-1);$('stopBtn').onclick=()=>{if(ytReady&&ytPlayer)ytPlayer.stopVideo();else $('player').innerHTML='';$('nowPlaying').textContent='หยุดเล่นแล้ว'};
 $('clearBtn').onclick=()=>{queue=[];current=-1;renderQueue()};$('saveQueueBtn').onclick=()=>{localStorage.setItem('ykQueue',JSON.stringify(queue));$('status').textContent='บันทึกคิวเพลงแล้ว'};$('loadQueueBtn').onclick=()=>{queue=JSON.parse(localStorage.getItem('ykQueue')||'[]');current=-1;renderQueue()};
 $('favBtn').onclick=()=>{$('results').innerHTML='';$('status').textContent='เพลงโปรดของคุณ ('+favorites.length+' เพลง)';favorites.forEach(s=>{let el=document.createElement('div');el.className='song';el.innerHTML=`<img src="${s.thumb||''}"><div class="info"><strong></strong><small></small></div><button>＋ เข้าคิว</button>`;el.querySelector('strong').textContent=s.title;el.querySelector('small').textContent=s.channel;el.querySelector('button').onclick=()=>add(s);$('results').appendChild(el);});};
 renderQueue();
+// โหลด YouTube IFrame Player API เพื่อจับสถานะเพลงจบและเล่นเพลงถัดไปอัตโนมัติ
+let ytScript=document.createElement('script');ytScript.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytScript);
 </script>
 </body></html>
