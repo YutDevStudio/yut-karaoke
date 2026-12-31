@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yut Karaoke v5 - Single Song Karaoke</title>
+<style>
+:root{--bg:#070d20;--panel:#101d3b;--panel2:#14264b;--line:#294b83;--blue:#087cff;--cyan:#39d7ff;--text:#f5f8ff;--muted:#a8bddf;--gold:#ffd54a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172e61 0,#080f25 55%,#050916 100%);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif}
+header{padding:18px 24px 14px;border-bottom:1px solid #234477;background:linear-gradient(90deg,#08142fdd,#102b5ddd);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:15px}.mic{font-size:40px;filter:drop-shadow(0 0 10px #29baff)}h1{font-size:clamp(28px,4vw,44px);margin:0;font-weight:900;font-style:italic;letter-spacing:-1px;background:linear-gradient(90deg,#ffe65a,#fff,#58cfff);color:transparent;background-clip:text;text-shadow:0 0 20px #148aff55}
+.tagline{color:#d8e7ff;font-size:14px;margin-top:3px}.headbuttons{display:flex;gap:8px}
+button,input{font:inherit;border-radius:10px}button{border:1px solid #3474c4;background:linear-gradient(#1879ed,#0649a8);color:white;font-weight:700;padding:10px 14px;cursor:pointer;box-shadow:0 3px 9px #0004}button:hover{filter:brightness(1.15)}button.secondary{background:linear-gradient(#263e69,#142544);border-color:#3b5c8c}button.red{background:linear-gradient(#e94a63,#9e1635);border-color:#ff6b80}button.gold{background:linear-gradient(#ffdf65,#b78012);color:#17213a;border-color:#ffe28a}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.panel{background:linear-gradient(145deg,#14254aee,#0b1732f5);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 25px #0005,inset 0 1px #ffffff0c;min-width:0}
+h2{margin:0 0 13px;font-size:19px;display:flex;align-items:center;gap:9px}h2 .ico{font-size:23px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0;background:#f5f8ff;color:#14213a;border:1px solid #8bb9ff;padding:13px 15px;font-size:17px}.searchrow button{font-size:17px;padding:12px 20px}
+.hint,.status{font-size:12px;color:var(--muted);margin:8px 0}.songs{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:430px;overflow:auto}
+.song{display:flex;align-items:center;gap:10px;padding:8px;background:#0d1b38;border:1px solid #233d69;border-radius:10px}.song:hover{background:#143365}.song img{width:82px;height:48px;object-fit:cover;border-radius:6px;background:#18284a}.info{flex:1;min-width:0}.info strong{display:block;overflow-wrap:anywhere;font-size:14px}.info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.song button{padding:7px 10px;font-size:13px;white-space:nowrap}
+.player{width:100%;aspect-ratio:16/9;border:1px solid #3b6eb0;border-radius:12px;background:#02050b}.now{font-size:14px;color:#c9ddff;margin:8px 0 12px;min-height:20px}.transport{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.transport button{min-width:76px}.transport .play{font-size:20px;min-width:100px;padding:13px 20px;background:linear-gradient(#18b8ff,#0564cf);border-color:#63e4ff}
+.queuehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.queuehead h2{margin:0}.queueactions{display:flex;gap:6px}.queueactions button{font-size:12px;padding:8px}.queue{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-height:300px;overflow:auto}.qitem{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#0b1832;border:1px solid #233c67;border-radius:9px}.qitem.active{background:linear-gradient(90deg,#075bb8,#15345d);border-color:#50baff}.qnum{color:#66dfff;font-weight:800;width:22px}.qtitle{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.qitem button{padding:5px 8px;font-size:12px}.foot{max-width:1500px;margin:0 auto 18px;padding:10px 18px;color:#b7c9e9;font-size:12px}.foot span{color:#5cff9b}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}header{padding:14px}.songs{max-height:340px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mic">🎤</div><div><h1>Yut Karaoke</h1><div class="tagline">ร้องเพลงให้สนุก • ทุกที่ ทุกเวลา</div></div></div>
+ <div class="headbuttons"><button class="secondary" id="settingsBtn">⚙ ตั้งค่า</button><button class="gold" id="favBtn">★ เพลงโปรด</button></div>
+</header>
+<main>
+<section class="panel">
+ <h2><span class="ico">🔎</span> ค้นหาเพลงคาราโอเกะ</h2>
+ <div class="searchrow"><input id="query" placeholder="ชื่อเพลง / นักร้อง เช่น ใจสั่งมา karaoke"><button id="searchBtn">🔍 ค้นหา</button></div>
+ <div class="hint">ค้นหลายคำค้นพร้อมกัน เน้น Karaoke เพลงเดี่ยว และกรอง Playlist, Longplay, Best Hits, MV, Cover, Shorts, Live ออก</div>
+ <div id="status" class="status">ใส่ API Key ในเมนูตั้งค่า แล้วค้นหาเพลงได้เลย</div>
+ <div id="results" class="songs"></div>
+</section>
+<section class="panel">
+ <h2><span class="ico">▶️</span> เครื่องเล่น YouTube</h2>
+ <div id="nowPlaying" class="now">เลือกเพลงจากคิวเพื่อเริ่มเล่น</div>
+ <iframe id="player" class="player" src="https://www.youtube-nocookie.com/embed/?enablejsapi=1" title="Yut Karaoke Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <div class="transport"><button class="secondary" id="prevBtn">⏮ ก่อนหน้า</button><button class="play" id="playBtn">▶ เล่น</button><button class="secondary" id="nextBtn">⏭ ถัดไป</button><button class="red" id="stopBtn">■ หยุด</button></div>
+ <div style="height:18px"></div>
+ <div class="queuehead"><h2><span class="ico">📃</span> คิวเพลง <span id="count" style="color:var(--gold)">(0)</span></h2><div class="queueactions"><button class="red" id="clearBtn">🗑 ล้างคิว</button><button class="secondary" id="saveQueueBtn">💾 บันทึกคิว</button><button class="secondary" id="loadQueueBtn">📂 โหลดคิว</button></div></div>
+ <div id="queue" class="queue"></div>
+</section>
+</main>
+<div class="foot"><span>●</span> Yut Karaoke พร้อมใช้งาน | เล่นเพลงผ่าน YouTube • คิวเพลงบันทึกในเบราว์เซอร์นี้</div>
+<script>
+const $=id=>document.getElementById(id);let queue=[],current=-1,favorites=JSON.parse(localStorage.getItem('ykFavs')||'[]');
+const savedKey=localStorage.getItem('ykApiKey')||'';
+function keyPrompt(){let k=prompt('วาง YouTube Data API Key ของคุณ');if(k&&k.trim()){localStorage.setItem('ykApiKey',k.trim());$('status').textContent='บันทึก API Key แล้วในเบราว์เซอร์นี้';}}
+$('settingsBtn').onclick=keyPrompt;
+$('searchBtn').onclick=searchSongs;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchSongs();});
+async function searchSongs(){
+ let key=localStorage.getItem('ykApiKey')||'', q=$('query').value.trim();
+ if(!key){keyPrompt();key=localStorage.getItem('ykApiKey')||''}
+ if(!key||!q){$('status').textContent='กรุณาใส่ API Key และชื่อเพลง';return}
+ $('status').textContent='กำลังค้นหา YouTube...';$('results').innerHTML='';
+ try{
+  // Query ชื่อเพลงตรงก่อน แล้วค่อยลองคำค้นคาราโอเกะ เพื่อลดโอกาสไม่มีผลลัพธ์
+  const queries=[q,q+' karaoke',q+' คาราโอเกะ'];
+  const all=new Map();
+  for(const term of queries){
+   const url='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=25&videoEmbeddable=true&regionCode=TH&relevanceLanguage=th&q='+encodeURIComponent(term)+'&key='+encodeURIComponent(key);
+   const r=await fetch(url);const data=await r.json();
+   if(!r.ok)throw Error((data.error?.message||'YouTube API error')+' ('+(data.error?.errors?.[0]?.reason||r.status)+')');
+   (data.items||[]).forEach(x=>all.set(x.id.videoId,x));
+  }
+  const karaoke=/karaoke|คาราโอเกะ|midi|instrumental|ดนตรีล้วน|ร้องตาม|ไม่มีเสียงร้อง|backing track|extreme karaoke/i;
+  const exclude=/longplay|long play|best hits|playlist|รวมเพลง|เมดเลย์|medley|non.?stop|ต่อเนื่อง|เต็มอัลบั้ม|full album|1 hour|2 hour|ชั่วโมง|official music video|music video|มิวสิกวิดีโอ|\bmv\b|shorts|short video|reaction|ร้องสด|live session/i;
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const ranked=[...all.values()].map(x=>{
+   const title=x.snippet.title||'', t=title.toLowerCase(), channel=(x.snippet.channelTitle||'').toLowerCase();
+   let score=0;
+   if(karaoke.test(t))score+=7;
+   if(/karaoke|คาราโอเกะ|midi/.test(channel))score+=4;
+   words.forEach(w=>{if(t.includes(w))score+=3});
+   if(exclude.test(t))score-=30;
+   if(/cover|คัฟเวอร์|shorts|reaction/.test(channel))score-=5;
+   return {x,score,t};
+  }).filter(o=>!exclude.test(o.t) && (karaoke.test(o.t)||/karaoke|คาราโอเกะ|midi/.test((o.x.snippet.channelTitle||'').toLowerCase())))
+    .sort((a,b)=>b.score-a.score);
+  let items=ranked.slice(0,25).map(o=>o.x);
+  if(!items.length){
+   $('status').textContent='ไม่พบคลิปคาราโอเกะเดี่ยวที่เข้าเกณฑ์ ลองค้นชื่อเพลง + นักร้อง หรือใช้ค้นหา YouTube โดยตรง';
+   const direct=document.createElement('button');direct.className='secondary';direct.textContent='🔎 เปิดค้นหาใน YouTube';direct.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' karaoke คาราโอเกะ'),'_blank');$('results').appendChild(direct);return;
+  }
+  $('status').textContent='พบคลิปที่เข้าข่าย Karaoke เพลงเดี่ยว '+items.length+' รายการ (กรอง Playlist / Longplay / MV / Shorts)';
+  items.forEach(x=>{
+   const s=x.snippet,id=x.id.videoId,el=document.createElement('div');el.className='song';
+   el.innerHTML=`<img src="${s.thumbnails?.medium?.url||''}"><div class="info"><strong></strong><small></small></div><button>＋ เข้าคิว</button><button class="secondary">★</button>`;
+   el.querySelector('strong').textContent=s.title;el.querySelector('small').textContent=s.channelTitle;
+   const song={id,title:s.title,channel:s.channelTitle,thumb:s.thumbnails?.medium?.url||''};
+   el.querySelectorAll('button')[0].onclick=()=>add(song);
+   el.querySelectorAll('button')[1].onclick=()=>{if(!favorites.some(f=>f.id===id))favorites.push(song);localStorage.setItem('ykFavs',JSON.stringify(favorites));$('status').textContent='เพิ่มเพลงโปรดแล้ว'};
+   $('results').appendChild(el);
+  });
+ }catch(e){$('status').textContent='ค้นหาไม่สำเร็จ: '+e.message+' | ตรวจ API Key, YouTube Data API v3, ข้อจำกัด Key และโควตา';
+  const direct=document.createElement('button');direct.className='secondary';direct.textContent='🔎 เปิดค้นหาใน YouTube โดยตรง';direct.onclick=()=>window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+' karaoke คาราโอเกะ'),'_blank');$('results').appendChild(direct);
+ }
+}
+function add(s){if(!queue.some(x=>x.id===s.id)){queue.push(s);renderQueue();}else $('status').textContent='เพลงนี้อยู่ในคิวแล้ว'}
+function renderQueue(){$('queue').innerHTML='';$('count').textContent='('+queue.length+' เพลง)';queue.forEach((s,i)=>{let el=document.createElement('div');el.className='qitem'+(i===current?' active':'');el.innerHTML=`<span class="qnum">${i+1}</span><span class="qtitle"></span><button class="secondary">▶</button><button class="secondary">↑</button><button class="secondary">↓</button><button class="red">×</button>`;el.querySelector('.qtitle').textContent=s.title;let b=el.querySelectorAll('button');b[0].onclick=()=>playAt(i);b[1].onclick=()=>move(i,-1);b[2].onclick=()=>move(i,1);b[3].onclick=()=>{queue.splice(i,1);if(current===i)current=-1;else if(current>i)current--;renderQueue()};$('queue').appendChild(el);});}
+function playAt(i){if(i<0||i>=queue.length)return;current=i;$('nowPlaying').textContent='กำลังเล่น: '+queue[i].title;$('player').src='https://www.youtube.com/embed/'+queue[i].id+'?autoplay=1&rel=0&origin='+encodeURIComponent(location.origin);renderQueue()}
+function move(i,d){let j=i+d;if(j<0||j>=queue.length)return;[queue[i],queue[j]]=[queue[j],queue[i]];if(current===i)current=j;else if(current===j)current=i;renderQueue()}
+$('playBtn').onclick=()=>playAt(current<0?0:current);$('nextBtn').onclick=()=>playAt(current+1);$('prevBtn').onclick=()=>playAt(current-1);$('stopBtn').onclick=()=>{$('player').src='https://www.youtube-nocookie.com/embed/?enablejsapi=1';$('nowPlaying').textContent='หยุดเล่นแล้ว'};
+$('clearBtn').onclick=()=>{queue=[];current=-1;renderQueue()};$('saveQueueBtn').onclick=()=>{localStorage.setItem('ykQueue',JSON.stringify(queue));$('status').textContent='บันทึกคิวเพลงแล้ว'};$('loadQueueBtn').onclick=()=>{queue=JSON.parse(localStorage.getItem('ykQueue')||'[]');current=-1;renderQueue()};
+$('favBtn').onclick=()=>{$('results').innerHTML='';$('status').textContent='เพลงโปรดของคุณ ('+favorites.length+' เพลง)';favorites.forEach(s=>{let el=document.createElement('div');el.className='song';el.innerHTML=`<img src="${s.thumb||''}"><div class="info"><strong></strong><small></small></div><button>＋ เข้าคิว</button>`;el.querySelector('strong').textContent=s.title;el.querySelector('small').textContent=s.channel;el.querySelector('button').onclick=()=>add(s);$('results').appendChild(el);});};
+renderQueue();
+</script>
+</body></html>
